@@ -1,0 +1,49 @@
+I.	JAVASCRIPT OBJECTS:
+A.	Make an array containing at least 5 JavaScript objects.
+
+const pokemon = [
+    {name: "Articuno", type: ["Ice", "Flying"]},
+    {name: "Zapdos", type: ["Electric", "Flying"]},
+    {name: "Moltres", type: ["Fire", "Flying"]},
+    {name: "Mewtwo", type: ["Psychic"]},
+    {name: "Mew", type: ["Psychic"]},
+
+];
+
+B.	Use the same array and use the forEach() method to print each object in the array. 
+
+pokemon.forEach(p => { console.log(pokemon); });
+
+C.	Use the same array and demonstrate a sample code using the push() method on the array.
+
+pokemon.push({name: "Raikou", type: ["Electric"]});
+
+D.	Use the same array and demonstrate a sample code using the unshift() method on the array.
+
+pokemon.unshift({pokedexNo: 25, name: "Pikachu", type: ["Electric"]});
+
+E.	Use the same array and demonstrate a sample code using the filter() method on the array.
+
+const filtered = pokemon.filter(p => p.pokedexNo >= 150);
+filtered.forEach(p => console.log(p));
+
+F.	Use the same array and demonstrate a sample code using the map() method on the array.
+
+const names = pokemon.map(p => p.name);
+console.log(names);
+
+G.	Use the same array and demonstrate a sample code using the reduce() method on the array.
+
+const totalPokedex = pokemon.reduce((sum, p) => sum + p.pokedexNo, 0);
+console.log(totalPokedex);
+
+
+H.	Use the same array and demonstrate a sample code using the some() method on the array.
+
+const hasElectric = pokemon.some(p => Array.isArray(p.type) && p.type.includes("Electric"));
+console.log(hasElectric);
+
+I.	Use the same array and demonstrate a sample code using the every() method on the array.
+
+const allPokedexAtLeast100 = pokemon.every(p => typeof p.pokedexNo === 'number' && p.pokedexNo >= 100);
+console.log(allPokedexAtLeast100); 

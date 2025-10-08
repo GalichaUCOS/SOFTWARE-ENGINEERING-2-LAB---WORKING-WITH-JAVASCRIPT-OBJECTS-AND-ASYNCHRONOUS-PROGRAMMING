@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Asynchronous Programming Exercises</title>
+</head>
+<body>
+  <input type="text" id="userInput" placeholder="Enter something...">
+  <button id="btn">Submit</button>
+  <p id="output"></p>
+
+  <script>
+
+let failureCount = 0;
+document.getElementById('btn').addEventListener('click', () => {
+  const num = parseInt(document.getElementById('userInput').value.trim());
+  const promise = new Promise((resolve, reject) => {
+    if (isNaN(num) || num < 1 || num > 10) {
+      failureCount++;
+      if (failureCount >= 3) {
+        reject('You already failed three times, so no chances anymore');
+      } else {
+        reject('Number is not between 1 and 10');
+      }
+    } else {
+      failureCount = 0;
+      resolve(num);
+    }
+  });
+  promise.then(num => {
+    document.getElementById('output').textContent = `Yes ${num} is between 1 and 10`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+  </script>
+</body>
+</html>

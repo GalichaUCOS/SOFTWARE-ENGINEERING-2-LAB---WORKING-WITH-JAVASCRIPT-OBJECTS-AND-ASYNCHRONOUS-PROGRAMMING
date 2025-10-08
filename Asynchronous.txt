@@ -1,0 +1,197 @@
+HTML STRUCTURE TEMPLATE:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Asynchronous Programming Exercises</title>
+</head>
+<body>
+  <input type="text" id="userInput" placeholder="Enter something...">
+  <button id="btn">Submit</button>
+  <p id="output"></p>
+
+  <script>
+    // Put each exercise’s JavaScript here
+  </script>
+</body>
+</html>
+
+II.	ASYNCHRONOUS PROGRAMMING:
+
+A.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty, and resolves with the input, greeting the user with “good day, <name of user here>!” on the DOM
+
+document.getElementById('btn').addEventListener('click', () => {
+  const name = document.getElementById('userInput').value.trim();
+  const promise = new Promise((resolve, reject) => {
+    if (name === '') {
+      reject('Input is empty');
+    } else {
+      resolve(name);
+    }
+  });
+  promise.then(name => {
+    document.getElementById('output').textContent = `Good day, ${name}!`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+B.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty, and resolves after 5 seconds with the input, greeting the user with “good day, <name of user here>!” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const name = document.getElementById('userInput').value.trim();
+  const promise = new Promise((resolve, reject) => {
+    if (name === '') {
+      reject('Input is empty');
+    } else {
+      setTimeout(() => resolve(name), 5000);
+    }
+  });
+  promise.then(name => {
+    document.getElementById('output').textContent = `Good day, ${name}!`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+C.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty, and resolves after 7 seconds with the input, greeting the user with “good day, <name of user here>!” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const name = document.getElementById('userInput').value.trim();
+  const promise = new Promise((resolve, reject) => {
+    if (name === '') {
+      reject('Input is empty');
+    } else {
+      setTimeout(() => resolve(name), 7000);
+    }
+  });
+  promise.then(name => {
+    document.getElementById('output').textContent = `Good day, ${name}!`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+D.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty, and resolves with the input being in uppercase format, greeting the user with “good day, <name of user here>!” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const name = document.getElementById('userInput').value.trim();
+  const promise = new Promise((resolve, reject) => {
+    if (name === '') {
+      reject('Input is empty');
+    } else {
+      resolve(name.toUpperCase());
+    }
+  });
+  promise.then(name => {
+    document.getElementById('output').textContent = `Good day, ${name}!`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+E.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty and is less than five characters, and resolves with the input being in uppercase format, greeting the user with “good day, <name of user here>!” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const name = document.getElementById('userInput').value.trim();
+  const promise = new Promise((resolve, reject) => {
+    if (name === '' || name.length < 5) {
+      reject('Input is empty or less than 5 characters');
+    } else {
+      resolve(name.toUpperCase());
+    }
+  });
+  promise.then(name => {
+    document.getElementById('output').textContent = `Good day, ${name}!`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+F.	We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty and is less than five characters, and resolves with the input being in reversed format, greeting the user with “good day, <name of user here>!” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const name = document.getElementById('userInput').value.trim();
+  const promise = new Promise((resolve, reject) => {
+    if (name === '' || name.length < 5) {
+      reject('Input is empty or less than 5 characters');
+    } else {
+      resolve(name.split('').reverse().join(''));
+    }
+  });
+  promise.then(name => {
+    document.getElementById('output').textContent = `Good day, ${name}!`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+G.	We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is not an integer and resolves with the integer input being squared, printing the string “<number inputted> is <squared number> when doubled ” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const num = parseInt(document.getElementById('userInput').value.trim());
+  const promise = new Promise((resolve, reject) => {
+    if (isNaN(num) || !Number.isInteger(num)) {
+      reject('Input is not an integer');
+    } else {
+      resolve(num ** 2);
+    }
+  });
+  promise.then(squared => {
+    document.getElementById('output').textContent = `${num} is ${squared} when doubled`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+H.	We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is not an integer and resolves after 5 seconds with the integer input being cubed, printing the string “<number inputted> is <cubed number> when cubed” on the DOM. 
+
+document.getElementById('btn').addEventListener('click', () => {
+  const num = parseInt(document.getElementById('userInput').value.trim());
+  const promise = new Promise((resolve, reject) => {
+    if (isNaN(num) || !Number.isInteger(num)) {
+      reject('Input is not an integer');
+    } else {
+      setTimeout(() => resolve(num ** 3), 5000);
+    }
+  });
+  promise.then(cubed => {
+    document.getElementById('output').textContent = `${num} is ${cubed} when cubed`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
+
+
+I.	We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is not between 1 and 10 and resolves by printing the string “Yes <number inputted> is between 1 and 10” on the DOM. If the user fails three times to give a number between 1 and 10, we’ll just print “You already failed three times, so no chances anymore”.
+
+let failureCount = 0;
+document.getElementById('btn').addEventListener('click', () => {
+  const num = parseInt(document.getElementById('userInput').value.trim());
+  const promise = new Promise((resolve, reject) => {
+    if (isNaN(num) || num < 1 || num > 10) {
+      failureCount++;
+      if (failureCount >= 3) {
+        reject('You already failed three times, so no chances anymore');
+      } else {
+        reject('Number is not between 1 and 10');
+      }
+    } else {
+      failureCount = 0;
+      resolve(num);
+    }
+  });
+  promise.then(num => {
+    document.getElementById('output').textContent = `Yes ${num} is between 1 and 10`;
+  }).catch(error => {
+    document.getElementById('output').textContent = error;
+  });
+});
